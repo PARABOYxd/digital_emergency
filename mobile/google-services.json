@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "82101876179",
+    "project_id": "lifeqr-678fc",
+    "storage_bucket": "lifeqr-678fc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:82101876179:android:5979dde14815caa1b6ab26",
+        "android_client_info": {
+          "package_name": "com.lifeqr.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIs-G31XwsZPtWiTOOKQAFWIzPZT6yjbQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String            @id @default(uuid())
+  phone            String            @unique
+  name             String
+  age              Int?
+  email            String?
+  bloodGroup       String?
+  photoUrl         String?
+  address          String?
+  aadharUrl        String?
+  insuranceInfo    String?
+  isPremium        Boolean           @default(false)
+  sessionId        String?           // Used for multi-device logout
+  lastActiveAt     DateTime          @default(now())
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  
+  medicalProfile   MedicalProfile?
+  emergencyContacts EmergencyContact[]
+  locationShare     LocationShare?
+  accidents         AccidentEvent[]
+  documents         MedicalDocument[]
+  qrCodeId         String?           @unique
+}
+
+model MedicalProfile {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  allergies        String?  // comma separated or JSON
+  diseases         String?  // comma separated or JSON
+  currentMedicines String?  // comma separated or JSON
+  doctorName       String?
+  doctorPhone      String?
+  hospitalPref     String?
+}
+
+model EmergencyContact {
+  id       String @id @default(uuid())
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name     String
+  relation String
+  phone    String
+}
+
+model LocationShare {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  latitude  Float
+  longitude Float
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model AccidentEvent {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String   // "CRASH", "FALL"
+  status    String   // "PENDING", "RESOLVED", "ALERTED"
+  latitude  Float?
+  longitude Float?
+  createdAt DateTime @default(now())
+}
+
+model MedicalDocument {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  fileUrl   String
+  type      String   // "REPORT", "PRESCRIPTION", "INSURANCE"
+  createdAt DateTime @default(now())
+}
+
